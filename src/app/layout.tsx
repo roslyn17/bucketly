@@ -26,6 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-surface-page font-sans">
         <HeaderVisibility header={<Header />} />
         <div className="flex flex-1 flex-col">{children}</div>
+        <footer className="border-t border-line py-4 text-center text-xs text-text-3">
+          Created by Roslyn
+        </footer>
       </body>
     </html>
   );
