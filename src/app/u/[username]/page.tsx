@@ -32,7 +32,7 @@ export default async function PublicProfilePage({
   const supabase = await createClient();
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, email, display_name, avatar_url, is_public")
+    .select("id, display_name, avatar_url, is_public")
     .eq("is_public", true)
     .ilike("display_name", escaped)
     .maybeSingle<Profile>();
