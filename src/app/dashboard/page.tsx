@@ -38,7 +38,7 @@ export default async function DashboardPage() {
       .returns<{ sort_order: number; list: List }[]>(),
     supabase.from("list_items").select("id, list_id"),
     supabase.from("user_progress").select("list_item_id").eq("user_id", user.id).eq("visited", true),
-    supabase.from("profiles").select("id, email, display_name, avatar_url, is_public").eq("id", user.id).single(),
+    supabase.from("profiles").select("id, display_name, avatar_url, is_public").eq("id", user.id).single(),
     // Every list, not just the user's added ones -- a checked-off item on a
     // since-removed list still counts toward points (see profileStats.ts).
     supabase.from("lists").select("id, difficulty_tier").returns<{ id: string; difficulty_tier: DifficultyTier }[]>(),

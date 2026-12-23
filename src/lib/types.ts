@@ -1,6 +1,5 @@
 export type Profile = {
   id: string;
-  email: string | null;
   display_name: string | null;
   avatar_url: string | null;
   /** Whether /u/[display_name] is publicly viewable. All-or-nothing --
